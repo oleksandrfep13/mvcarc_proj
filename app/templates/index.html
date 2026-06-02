@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>✈️ Welcome to Airtickets</h1>
+<p>Find and book your flight easily</p>
+
+{% if session.get("user_id") %}
+
+    <h3>You are logged in ✔</h3>
+
+    <a href="/flights">
+        <button>Search Flights</button>
+    </a>
+
+    <a href="/profile">
+        <button>My Tickets</button>
+    </a>
+
+    <a href="/logout">
+        <button>Logout</button>
+    </a>
+
+{% else %}
+
+    <h3>Please login or register to continue</h3>
+
+    <a href="/login">
+        <button>Login</button>
+    </a>
+
+    <a href="/register">
+        <button>Register</button>
+    </a>
+
+{% endif %}
+
+{% endblock %}

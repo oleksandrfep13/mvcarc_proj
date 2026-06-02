@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>My Profile</h1>
+
+<p>Welcome, user!</p>
+
+<h2>My Tickets</h2>
+
+{% set total = namespace(value=0) %}
+
+{% for ticket in tickets %}
+
+<div style="border:1px solid #ccc; padding:10px; margin:10px;">
+
+    <h3>✈️ Flight: {{ ticket.flight.flight_number }}</h3>
+
+    <p>
+        {{ ticket.flight.departure_airport.city }}
+        →
+        {{ ticket.flight.arrival_airport.city }}
+    </p>
+
+    <p><b>Seat:</b> {{ ticket.seat_number }}</p>
+
+    <p><b>Status:</b> {{ ticket.status }}</p>
+
+    <p><b>Price:</b> {{ ticket.flight.base_price }} $</p>
+
+    <!-- 🔘 ACTION BUTTONS -->
+    <div style="margin-top:10px;">
+
+        <!-- PAY BUTTON -->
+        {% if ticket.status != "paid" %}
+        <form action="/ticket/pay/{{ ticket.id }}" method="post" style="display:inline;">
+            <button type="submit" style="background:green;color:white;padding:5px 10px;">
+                Pay
+            </button>
+        </form>
+        {% endif %}
+
+        <!-- CANCEL BUTTON -->
+        <form action="/ticket/cancel/{{ ticket.id }}" method="post" style="display:inline;">
+            <button type="submit" style="background:red;color:white;padding:5px 10px;">
+                Cancel
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% set total.value = total.value + ticket.flight.base_price %}
+
+{% endfor %}
+
+<hr>
+
+<h2>Total spent: {{ total.value }} $</h2>
+
+{% endblock %}

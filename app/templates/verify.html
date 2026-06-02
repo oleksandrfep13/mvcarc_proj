@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Email Verification</h1>
+
+<p>Enter the code sent to your email</p>
+
+<form method="POST">
+
+    <input
+        type="text"
+        name="code"
+        placeholder="Verification code"
+        required
+    >
+
+    <button type="submit">
+        Verify
+    </button>
+
+</form>
+
+{% endblock %}

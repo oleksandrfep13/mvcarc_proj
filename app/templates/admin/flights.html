@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Admin Panel - Flights</h1>
+
+<a href="/admin/flights/create">
+    <button>Create Flight</button>
+</a>
+
+<hr>
+
+{% for flight in flights %}
+
+<div style="border:1px solid #ccc; padding:15px; margin:10px;">
+
+    <h3>✈️ {{ flight.flight_number }}</h3>
+
+    <p><b>Airline:</b> {{ flight.airline }}</p>
+
+    <p>
+        <b>From:</b> {{ flight.departure_airport.city }}
+        →
+        <b>To:</b> {{ flight.arrival_airport.city }}
+    </p>
+
+    <p>
+        <b>Departure:</b> {{ flight.departure_time }}</br>
+        <b>Arrival:</b> {{ flight.arrival_time }}
+    </p>
+
+    <p><b>Price:</b> {{ flight.base_price }} $</p>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

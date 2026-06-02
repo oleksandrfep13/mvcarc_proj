@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Book Flight {{ flight.flight_number }}</h1>
+
+<p>{{ flight.departure_airport.city }} → {{ flight.arrival_airport.city }}</p>
+
+<form method="post">
+
+    <label>Choose seats (hold Ctrl to select multiple):</label><br><br>
+
+    <select name="seats" multiple size="10">
+        {% for i in range(1, 31) %}
+            <option value="{{ i }}">Seat {{ i }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <button type="submit">Book selected seats</button>
+
+</form>
+
+{% endblock %}

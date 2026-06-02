@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Available Flights</h1>
+
+<form method="get" action="/flights" style="margin-bottom: 20px;">
+    <input
+        type="text"
+        name="destination"
+        placeholder="Search by arrival city..."
+        value="{{ destination or '' }}"
+        style="padding:5px; width:250px;"
+    >
+    <button type="submit">Search</button>
+</form>
+
+{% for flight in flights %}
+
+<div style="border:1px solid #ccc; padding:15px; margin:10px;">
+
+    <h3>✈️ Flight: {{ flight.flight_number }}</h3>
+
+    <p><b>Airline:</b> {{ flight.airline }}</p>
+
+    <p>
+        <b>From:</b> {{ flight.departure_airport.city }}
+        →
+        <b>To:</b> {{ flight.arrival_airport.city }}
+    </p>
+
+    <p>
+        <b>Departure:</b> {{ flight.departure_time }}<br>
+        <b>Arrival:</b> {{ flight.arrival_time }}
+    </p>
+
+    <p><b>Price:</b> {{ flight.base_price }} $</p>
+
+    <a href="/book/{{ flight.id }}">
+        <button>Book Ticket</button>
+    </a>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}
